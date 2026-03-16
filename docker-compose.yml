@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  localstack:
+    image: localstack/localstack:3.7.2
+    container_name: async-email-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs
+      - DEBUG=1
+      - AWS_DEFAULT_REGION=eu-west-1
+    volumes:
+      - ./.localstack:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
