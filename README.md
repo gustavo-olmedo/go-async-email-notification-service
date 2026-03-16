@@ -46,10 +46,13 @@ It publishes:
 Responsible for:
 
 - consuming messages from the queue
+- extracting the recipient email from each event payload
 - simulating email sending
 - retrying failed deliveries
 - moving permanently failed messages to the dead-letter queue
 - logging delivery attempts
+
+The actual email address is provided by the API in the event payload and is used later by the `notification-service` when it consumes the message from SQS and attempts to send the notification.
 
 ### Queues
 
@@ -124,10 +127,12 @@ async-email-notification-service/
 2. The `api-service` validates the request and creates the user or order.
 3. The `api-service` publishes an event to the main queue.
 4. The `notification-service` polls the main queue.
-5. It reads the event and tries to send an email.
+5. It reads the event, extracts the recipient email from the payload, and tries to send an email.
 6. If sending succeeds, the message is deleted from the queue.
 7. If sending fails, the event is published to the retry queue.
 8. If the retry limit is exceeded, the event is sent to the DLQ.
+
+Note: email delivery is currently simulated in this project. The mailer logs the send attempt and intentionally fails for addresses containing `fail` so the retry and DLQ behavior can be tested.
 
 ---
 
