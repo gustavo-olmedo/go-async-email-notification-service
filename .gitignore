@@ -1,0 +1,36 @@
+# Binaries
+bin/
+dist/
+build/
+
+# Go
+*.test
+*.out
+coverage.out
+
+# Env
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Terraform
+**/.terraform/*
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# LocalStack data
+.localstack/
+
+# Logs
+*.log
